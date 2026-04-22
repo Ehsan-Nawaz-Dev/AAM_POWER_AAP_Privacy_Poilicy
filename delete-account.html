@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account - AAM POWER APP</title>
+    <meta name="description" content="Request the deletion of your AAM POWER APP account and data.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="nav">
+        <a href="index.html" class="logo">
+            <img src="logo.jpg" alt="Logo" style="height: 32px; width: 32px; border-radius: 6px; object-fit: cover;">
+            AAM <span>POWER APP</span>
+        </a>
+    </nav>
+
+    <main class="container">
+        <div class="card animate-fade-in">
+            <h1>Account Deletion Request</h1>
+            <p>If you wish to delete your account and all associated data from AAM POWER APP, please fill out the form below. Once submitted, our team will process your request within 7 business days.</p>
+            
+            <div id="form-container">
+                <form id="delete-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your registered email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reason">Reason for Deletion (Optional)</label>
+                        <textarea id="reason" name="reason" rows="4" placeholder="Tell us why you're leaving..."></textarea>
+                    </div>
+
+                    <div style="display: flex; align-items: flex-start; gap: 0.75rem; margin: 1rem 0;">
+                        <input type="checkbox" id="confirm" name="confirm" required style="width: auto; margin-top: 0.25rem;">
+                        <label for="confirm" style="color: var(--text-muted); font-size: 0.875rem;">
+                            I understand that this action is permanent and all my saved documents and data will be permanently removed.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn" style="background: var(--error);">Submit Deletion Request</button>
+                </form>
+            </div>
+
+            <div id="success-message" style="display: none; text-align: center; padding: 2rem 0;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">✅</div>
+                <h2 style="color: var(--accent);">Request Received</h2>
+                <p>Your account deletion request has been submitted successfully. We will notify you via email once the process is complete.</p>
+                <a href="index.html" class="btn btn-secondary">Return Home</a>
+            </div>
+
+            <div style="margin-top: 2rem;">
+                <a href="index.html" class="btn btn-secondary">Cancel</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('delete-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // In a real application, you would send this data to your backend API
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                reason: document.getElementById('reason').value
+            };
+            
+            console.log('Deletion Request:', formData);
+
+            // Simulating API call success
+            document.getElementById('form-container').style.display = 'none';
+            document.getElementById('success-message').style.display = 'block';
+        });
+    </script>
+
+    <footer class="footer">
+        &copy; 2026 AAM POWER APP. All rights reserved.
+    </footer>
+</body>
+</html>

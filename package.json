@@ -1,0 +1,12 @@
+{
+  "name": "aam-power-legal",
+  "version": "1.0.0",
+  "description": "Privacy Policy and Account Management for AAM POWER APP",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
